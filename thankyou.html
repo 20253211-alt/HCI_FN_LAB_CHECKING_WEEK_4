@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | UNFILTERED Photography</title>
+
+    <style>
+        :root {
+            --color-bg: #0E0E10;
+            --color-surface: #18181B;
+            --color-border: #27272A;
+            --color-text-primary: #F4F4F5;
+            --color-text-secondary: #A1A1AA;
+            --color-accent: #D97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .thankyou-container {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 55px 35px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+        }
+
+        .checkmark {
+            width: 75px;
+            height: 75px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            color: var(--color-accent);
+            font-size: 2.5rem;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .highlight {
+            color: var(--color-accent);
+        }
+
+        h2 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .brand {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            margin-top: 30px;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 28px;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.3s ease;
+        }
+
+        .home-button:hover {
+            background: var(--color-accent);
+            color: var(--color-bg);
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #71717A;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            .thankyou-container {
+                padding: 40px 22px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="thankyou-container">
+
+        <div class="checkmark">✓</div>
+
+        <h1>Thank <span class="highlight">You!</span></h1>
+
+        <h2>Your Inquiry Has Been Received.</h2>
+
+        <p>
+            Thank you for reaching out to UNFILTERED Photography.
+            We appreciate your interest in our services.
+        </p>
+
+        <p style="margin-top: 12px;">
+            We'll review your inquiry and get back to you
+            as soon as possible.
+        </p>
+
+        <div class="brand">UNFILTERED Photography</div>
+
+        <a href="index.html" class="home-button">
+            Back to Home
+        </a>
+
+        <footer>
+            &copy; 2026 UNFILTERED Photography
+            <br>
+            Minimalist Visual Archive • Luzon, Philippines
+        </footer>
+
+    </main>
+
+</body>
+</html>

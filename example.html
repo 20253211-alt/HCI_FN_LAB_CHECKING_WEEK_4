@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNFILTERED | Photography Portfolio</title>
+
+    <style>
+        :root {
+            --color-bg: #0E0E10;
+            --color-surface: #18181B;
+            --color-surface-hover: #222226;
+            --color-border: #27272A;
+            --color-text-primary: #F4F4F5;
+            --color-text-secondary: #A1A1AA;
+            --color-text-muted: #71717A;
+            --color-accent: #D97706;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+       body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 190px 24px 100px;
+}
+
+        
+        header {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+
+    background: rgba(24, 24, 27, 0.88);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    z-index: 1000;
+
+    padding: 18px 24px;
+}
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+      .brand img {
+    width: 150px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+        }
+
+       .brand-title h1 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    letter-spacing: 0.14em;
+    font-weight: 400;
+    line-height: 1;
+}
+
+        .brand-title .sub-brand {
+            display: block;
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.45em;
+            color: var(--color-accent);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+       .title-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 8px;
+}
+        nav {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+}
+
+       nav a {
+    text-decoration: none;
+    color: var(--color-text-secondary);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    transition: all .25s ease;
+    position: relative;
+}
+nav a::before {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--color-accent);
+
+    transition: width .25s ease;
+}
+nav a:hover::before,
+nav a.active::before {
+    width: 100%;
+}
+nav a::after {
+    content: "";
+}
+
+
+        nav a:hover,
+        nav a.active {
+            color: var(--color-text-primary);
+            background-color: var(--color-surface-hover);
+            border-color: var(--color-accent);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            color: var(--color-accent);
+            transform: translateY(2px);
+        }
+        h2 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--color-text-primary);
+}
+          h2::after {
+    content: "";
+    display: block;
+
+    width: 80px;
+    height: 2px;
+
+    background: var(--color-accent);
+
+    margin-top: 14px;
+}
+
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            margin-bottom: 40px;
+        }
+
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--color-text-primary);
+            margin: 50px 0 20px 0;
+            border-left: 3px solid var(--color-accent);
+            padding-left: 14px;
+        }
+
+        .gallery-grid{
+    display:flex;
+    overflow-x:auto;
+    gap:20px;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+}
+
+.gallery-grid::-webkit-scrollbar{
+    display:none;
+}
+.gallery-grid{
+    cursor: grab;
+}
+.gallery-grid:active{
+    cursor: grabbing;
+}
+
+.photo-card{
+    min-width:300px;
+    flex-shrink:0;
+}
+
+        .photo-card {
+    background: rgba(24,24,27,.70);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 18px;
+
+    padding: 14px;
+
+    overflow: hidden;
+
+    transition: all .25s ease;
+}
+        
+
+     .photo-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 15px rgba(217,119,6,.35),
+        0 0 35px rgba(217,119,6,.15);
+}
+.photo-card:active {
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 15px rgba(217,119,6,.45),
+        0 0 40px rgba(217,119,6,.25);
+
+    transform: scale(0.98);
+}
+.photo-card:hover .thumb img{
+    transform: scale(1.08);
+
+    filter:
+        brightness(1.08)
+        contrast(1.05);
+}
+.photo-card{
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+       
+.thumb {
+    width: 100%;
+    height: 280px;
+    background-color: #0E0E10;
+    overflow: hidden;
+    margin-bottom: 16px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform .4s ease;
+}
+.thumb:hover img {
+    transform: scale(1.08);
+}
+      
+        .photo-card h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .photo-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.88rem;
+        }
+
+        
+        
+footer {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+
+    background: rgba(24, 24, 27, 0.88);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    padding: 12px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+
+    z-index: 1000;
+}
+.slider{
+    position:relative;
+    margin-bottom:40px;
+}
+
+.prev,
+.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+
+    width:45px;
+    height:45px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(0,0,0,.8);
+    color:white;
+    cursor:pointer;
+
+    font-size:20px;
+    z-index:100;
+}
+
+.prev{
+    left:-20px;
+}
+
+.next{
+    right:-20px;
+}
+
+.prev:hover,
+.next:hover{
+    background:var(--color-accent);
+}
+        
+        @media (max-width: 768px) {
+
+    body {
+        padding: 160px 15px 90px;
+    }
+
+    header {
+        width: calc(100% - 20px);
+        padding: 12px 15px;
+    }
+
+    .brand {
+        gap: 15px;
+    }
+
+    .brand img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .brand-title h1 {
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+    }
+
+    .sub-brand {
+        font-size: 0.7rem !important;
+        letter-spacing: 0.2em !important;
+    }
+
+    .title-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    nav {
+        margin-left: 0;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+    }
+
+    .featured-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .showcase {
+        padding: 20px;
+    }
+
+    .photo-frame {
+        height: 220px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+        font-size: 0.65rem;
+        padding: 10px;
+    }
+    .prev,
+.next{
+    display:none;
+}
+        }
+   
+    </style>
+</head>
+
+<body>
+
+   
+    <header>
+    <div class="brand">
+        <img src="logo.jpg" alt="UNFILTERED Photography Logo">
+
+        <div class="brand-title">
+            <h1>UNFILTERED</h1>
+
+            <div class="title-nav">
+                <span class="sub-brand">Photography</span>
+
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="featured.html">Featured</a>
+                    <a href="example.html"class="active">Examples</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+   
+    <h2>Portfolio Gallery</h2>
+    <p class="subtitle">
+Browse selected photographs from weddings, baptisms,
+birthdays, graduations, and portrait sessions across Luzon.
+</p>
+
+
+
+    
+    <div class="section-title">Weddings Gallery </div>
+
+
+<div class="slider">
+
+<button class="prev">❮</button>
+
+<div class="gallery-grid">
+  
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="weddingwhite7.jpg" alt="Garden Ceremony Vows">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="wedding8.jpg" alt="First Kiss and Celebration">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="wedding6.jpg" alt="Sunset Couple Session">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="wedding9.jpg" alt="Reception First Dance">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="wedding2.jpg" alt="Bridal Details and Preparation">
+            </div>
+        </div>
+
+        </div>
+
+    <button class="next">&#10095;</button>
+</div>
+
+
+   
+    <div class="section-title">Baptism Gallery </div>
+
+
+<div class="slider">
+
+<button class="prev">❮</button>
+
+<div class="gallery-grid">
+  
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="babtism1.jpg" alt="Sacred Water Blessing">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="babtism4.jpg" alt="Family Warmth and Joy">
+            </div>
+
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="babtism5.jpg" alt="Little Hands and Details">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="babtism3.jpg" alt="Reception Celebration">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="babtism2.jpg" alt="Peaceful Moments">
+            </div>
+    
+        </div>
+
+        </div>
+
+    <button class="next">&#10095;</button>
+</div>
+
+
+    <div class="section-title">Birthdays and debut Gallery </div>
+
+
+<div class="slider">
+
+<button class="prev">❮</button>
+
+<div class="gallery-grid">
+   
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="birthday1.jpg" alt="---">
+            </div>
+
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="birthday2.jpg" alt="Candle Blowing and Wishes">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="birthday3.jpg" alt="Candid Guest Interactions">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="birthday4.jpg" alt="Solo Milestone Portrait">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="birthday6.jpg" alt="Family and Friends Toast">
+            </div>
+        
+        </div>
+
+        </div>
+
+    <button class="next">&#10095;</button>
+</div>
+
+    <div class="section-title">Graduation Gallery </div>
+
+
+<div class="slider">
+
+<button class="prev">❮</button>
+
+<div class="gallery-grid">
+   
+
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="joel.png" alt="Campus Commencement">
+            </div>
+
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="isay.png" alt="Cap Toss Celebration">
+            </div>
+    
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="graduationbsu2.jpg".jpg" alt="Formal Studio Portrait">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="graduationbsu1.jpg" alt="Family Gratitude Hug">
+            </div>
+    
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="deploma.jpg" alt="Diploma Details and Pride">
+            </div>
+        
+        </div>
+
+        </div>
+
+    <button class="next">&#10095;</button>
+</div>
+
+    <div class="section-title">Portraits Gallery</div>
+
+
+<div class="slider">
+
+<button class="prev">❮</button>
+
+<div class="gallery-grid">
+   
+
+   
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="portiat1.png" alt="Window Light Expression">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="portrait2.png" alt="Minimalist Monochrome">
+            </div>
+    
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="manok.png" alt="Golden Hour Outdoor">
+            </div>
+        
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="jay.png" alt="Creative Shadow Play">
+            </div>
+            
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="saldo.png" alt="Lifestyle Environment">
+            </div>
+        </div>
+
+        </div>
+
+    <button class="next">&#10095;</button>
+</div>
+<div class="section-title">Any Occasion Coverage</div>
+
+<div class="slider">
+
+    <button class="prev">❮</button>
+
+    <div class="gallery-grid">
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="faith.jpg" alt="Special Event">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="pageant6.jpg" alt="Special Event">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="ip1.png" alt="Special Event">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="event3.jpg" alt="Special Event">
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <div class="thumb">
+                <img src="school - Copy.png" alt="Special Event">
+            </div>
+        </div>
+
+    </div>
+
+    <button class="next">❯</button>
+
+</div>
+
+    <footer>
+        <span>&copy; 2026 UNFILTERED Photography</span>
+    <span>Minimalist Visual Archive • Luzon, Philippines</span>
+    </footer>
+   <script>
+
+document.querySelectorAll('.slider').forEach(slider => {
+
+    const gallery = slider.querySelector('.gallery-grid');
+    const next = slider.querySelector('.next');
+    const prev = slider.querySelector('.prev');
+
+    next.addEventListener('click', () => {
+        gallery.scrollBy({
+            left: 340,
+            behavior: 'smooth'
+        });
+    });
+
+    prev.addEventListener('click', () => {
+        gallery.scrollBy({
+            left: -340,
+            behavior: 'smooth'
+        });
+    });
+
+});
+
+</script>
+
+</body>
+</html>

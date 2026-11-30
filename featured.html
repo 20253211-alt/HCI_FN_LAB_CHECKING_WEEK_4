@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured Portfolio | UNFILTERED Photography</title>
+
+    <style>
+        :root {
+            --color-bg: #0E0E10;
+            --color-surface: #18181B;
+            --color-surface-hover: #222226;
+            --color-border: #27272A;
+            --color-text-primary: #F4F4F5;
+            --color-text-secondary: #A1A1AA;
+            --color-text-muted: #71717A;
+            --color-accent: #D97706;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+       body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 190px 24px 100px;
+}
+
+        header {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+
+    background: rgba(24, 24, 27, 0.88);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    z-index: 1000;
+
+    padding: 18px 24px;
+}
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .brand img {
+    width: 150px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+        }
+       .brand-title h1 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    letter-spacing: 0.14em;
+    font-weight: 400;
+    line-height: 1;
+}
+
+        .brand-title .sub-brand {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.45em;
+            color: var(--color-accent);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+      .title-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    margin-top: 8px;
+}
+      nav {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+}
+
+       nav a {
+    text-decoration: none;
+    color: var(--color-text-secondary);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    transition: all .25s ease;
+    position: relative;
+}
+    nav a::before {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--color-accent);
+
+    transition: width .25s ease;
+}
+
+nav a:hover::before,
+nav a.active::before {
+    width: 100%;
+}
+
+        nav a::after {
+    content: "";
+}
+
+        nav a:hover,
+        nav a.active {
+            color: var(--color-text-primary);
+            background-color: var(--color-surface-hover);
+            border-color: var(--color-accent);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            color: var(--color-accent);
+            transform: translateY(2px);
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+        h2::after {
+    content: "";
+    display: block;
+
+    width: 80px;
+    height: 2px;
+
+    background: var(--color-accent);
+
+    margin-top: 14px;
+}
+
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            margin-bottom: 40px;
+            max-width: 750px;
+        }
+
+       
+       .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    margin-bottom: 60px;
+}
+
+
+      .showcase {
+    background: rgba(24,24,27,.70);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 18px;
+
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition: all .25s ease;
+
+    overflow: hidden;
+}
+
+       .showcase:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 15px rgba(217,119,6,.35),
+        0 0 35px rgba(217,119,6,.15);
+}
+
+
+       .photo-frame {
+    width: 100%;
+    height: 320px;
+    position: relative;
+
+    border-radius: 14px;
+
+    background-color: #121215;
+    border: 1px solid var(--color-border);
+
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .photo-frame:hover img {
+    transform: scale(1.08);
+
+    filter:
+        brightness(1.08)
+        contrast(1.05);
+}
+        .showcase h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .showcase p {
+            color: var(--color-text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        .showcase:active {
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 20px rgba(217,119,6,.45),
+        0 0 40px rgba(217,119,6,.25);
+
+    transform: scale(0.98);
+}
+.photo-frame::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.35),
+        transparent
+    );
+
+    opacity:0;
+    transition:.3s;
+}
+
+.showcase:hover .photo-frame::after{
+    opacity:1;
+}
+
+        .exif {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-top: 1px solid var(--color-border);
+            padding-top: 12px;
+        }
+
+       footer {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+
+    background: rgba(24, 24, 27, 0.88);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    padding: 12px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+
+    z-index: 1000;
+}
+
+    @media (max-width: 768px) {
+
+    body {
+        padding: 160px 15px 90px;
+    }
+
+    header {
+        width: calc(100% - 20px);
+        padding: 12px 15px;
+    }
+
+    .brand {
+        gap: 15px;
+    }
+
+    .brand img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .brand-title h1 {
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+    }
+
+    .sub-brand {
+        font-size: 0.7rem !important;
+        letter-spacing: 0.2em !important;
+    }
+
+    .title-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    nav {
+        margin-left: 0;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+    }
+
+    .featured-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .showcase {
+        padding: 20px;
+    }
+
+    .photo-frame {
+        height: 220px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+        font-size: 0.65rem;
+        padding: 10px;
+    }
+  }
+    </style>
+</head>
+
+<body>
+
+    <header>
+    <div class="brand">
+        <img src="logo.jpg" alt="UNFILTERED Photography Logo">
+
+        <div class="brand-title">
+            <h1>UNFILTERED</h1>
+
+            <div class="title-nav">
+                <span class="sub-brand">Photography</span>
+
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="featured.html" class="active">Featured</a>
+                    <a href="example.html">Examples</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+   
+    <h2>Featured Event &amp; Portrait Works</h2>
+
+    <p class="subtitle">
+        A curated showcase highlighting unscripted moments,
+        genuine emotions, and milestone celebrations captured across Luzon.
+    </p>
+
+    
+    <div class="featured-grid">
+
+        
+        <div class="showcase">
+            <div>
+                <div class="photo-frame">
+                    <img src="weddingring5.jpg" alt="Intimate Wedding Photography">
+                </div>
+
+                <h3>Intimate Weddings</h3>
+
+                <p>
+                    Preserving timeless vows, candid tears, and the genuine joy
+                    of your special day with cinematic lighting and natural storytelling.
+                </p>
+            </div>
+
+            <div class="exif">
+                <span>Coverage: Full Day</span>
+                <span>Style: Documentary</span>
+            </div>
+        </div>
+
+    
+        <div class="showcase">
+            <div>
+                <div class="photo-frame">
+                    <img src="babtism1.jpg" alt="Baptism and Dedication Photography">
+                </div>
+
+                <h3>Baptism &amp; Dedication</h3>
+
+                <p>
+                    Capturing sacred milestones, family warmth, and peaceful
+                    moments during your child's spiritual dedication.
+                </p>
+            </div>
+
+            <div class="exif">
+                <span>Coverage: Ceremony &amp; Family</span>
+                <span>Style: Natural Light</span>
+            </div>
+        </div>
+
+        <div class="showcase">
+            <div>
+                <div class="photo-frame">
+                    <img src="birthday3.jpg" alt="Birthday/debut Photography">
+                </div>
+
+                <h3>Milestone Birthdays</h3>
+
+                <p>
+                    Vibrant energy, candid interactions, and festive celebrations
+                    captured seamlessly from preparation to the main party.
+                </p>
+            </div>
+
+            <div class="exif">
+                <span>Coverage: Party &amp; Portraits</span>
+                <span>Style: Dynamic / Candid</span>
+            </div>
+        </div>
+
+       
+        <div class="showcase">
+            <div>
+                <div class="photo-frame">
+                    <img src="joel.png" alt="Graduation Photography">
+                </div>
+
+                <h3>Graduation Portraits</h3>
+
+                <p>
+                    Commemorating years of hard work and triumph through sharp,
+                    elegant, and professional individual or group graduation sessions.
+                </p>
+            </div>
+
+            <div class="exif">
+                <span>Location: On-Campus / Studio</span>
+                <span>Style: Editorial Portrait</span>
+            </div>
+        </div>
+
+    
+        <div class="showcase">
+            <div>
+                <div class="photo-frame">
+                    <img src="cambod.png" alt="Creative Portrait Photography">
+                </div>
+
+                <h3>Creative Portraits</h3>
+
+                <p>
+                    Personalized portrait sessions designed to highlight
+                    individual personality, raw expressions, and minimalist aesthetics.
+                </p>
+            </div>
+
+            <div class="exif">
+                <span>Lens: 50mm f/1.8</span>
+                <span>Style: Moody &amp; Minimal</span>
+            </div>
+        </div>
+        
+        <div class="showcase">
+    <div>
+
+        <div class="photo-frame">
+            <img src="pageant5.jpg" alt="Any Occasion Coverage">
+        </div>
+
+        <h3>Any Occasion Coverage</h3>
+
+        <p>
+            Capturing reunions, anniversaries,pageants, proposals,
+            corporate functions, community programs, and
+            unforgettable celebrations through authentic
+            storytelling and documentary coverage.
+        </p>
+
+    </div>
+
+    <div class="exif">
+        <span>Coverage: Flexible</span>
+        <span>Style: Event Documentary</span>
+    </div>
+
+</div>
+
+    </div>
+</div>
+
+    <footer>
+    <span>&copy; 2026 UNFILTERED Photography</span>
+    <span>Minimalist Visual Archive • Luzon, Philippines</span>
+</footer>
+
+</body>
+</html>

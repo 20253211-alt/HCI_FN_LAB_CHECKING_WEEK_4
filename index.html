@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNFILTERED | Photography Portfolio</title>
+
+    <style>
+        :root {
+            --color-bg: #0E0E10;
+            --color-surface: #18181B;
+            --color-surface-hover: #222226;
+            --color-border: #27272A;
+            --color-text-primary: #F4F4F5;
+            --color-text-secondary: #A1A1AA;
+            --color-text-muted: #71717A;
+            --color-accent: #D97706;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            max-width: 1200px;
+            margin: 0 auto;
+
+    padding: 240px 24px 40px;
+    
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 190px 24px 100px;
+            
+        }
+
+       
+        header {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+
+    background: rgba(24, 24, 27, 0.88);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    z-index: 1000;
+
+    padding: 18px 24px;
+}
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .brand img {
+    width: 150px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+        }
+
+        .brand-title h1 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    letter-spacing: 0.14em;
+    font-weight: 400;
+    line-height: 1;
+}
+
+        .brand-title .sub-brand {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.45em;
+            color: var(--color-accent);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+       .title-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    margin-top: 8px;
+}
+      nav {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+}
+
+       nav a {
+    text-decoration: none;
+    color: var(--color-text-secondary);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    transition: all .25s ease;
+    position: relative;
+}
+    nav a::before {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--color-accent);
+
+    transition: width .25s ease;
+}
+
+nav a:hover::before,
+nav a.active::before {
+    width: 100%;
+}
+
+        nav a::after {
+    content: "";
+}
+
+        nav a:hover,
+        nav a.active {
+            color: var(--color-text-primary);
+            background-color: var(--color-surface-hover);
+            border-color: var(--color-accent);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            color: var(--color-accent);
+            transform: translateY(2px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin: 0 auto 60px;
+        }
+    .hero-showcase {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 24px;
+
+    width: 100%;
+    margin: 0 auto 60px;
+}
+
+.showcase-image,
+.showcase-video {
+    overflow: hidden;
+
+    border-radius: 14px;
+    border: 1px solid var(--color-border);
+
+    background: var(--color-surface);
+
+    box-shadow: 0 20px 40px rgba(0,0,0,.25);
+}
+.showcase-image img,
+.showcase-video video {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+        .hero-image img {
+            width: 100%;
+            max-width: 950px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+        }
+
+        section {
+            margin-bottom: 70px;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            margin-bottom: 20px;
+            color: var(--color-text-primary);
+        }
+
+        h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: var(--color-text-primary);
+        }
+
+        p {
+            color: var(--color-text-secondary);
+            font-size: 1.05rem;
+            max-width: 800px;
+            margin-bottom: 16px;
+        }
+
+        .about-container {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 50px 48px;
+            border-radius: 2px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 14px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 36px;
+        }
+
+        .card {
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            padding: 32px;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: var(--color-accent);
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 12px 26px;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            text-decoration: none;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            transition: all 0.25s ease;
+            .btn-link {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 26px;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    text-decoration: none;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease,
+        color .25s ease;
+}
+        }
+        .btn-link:active{
+    transform: scale(.97);
+
+    box-shadow:
+        0 0 20px rgba(217,119,6,.55),
+        0 0 40px rgba(217,119,6,.35);
+}
+
+        .btn-link:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+
+    box-shadow:
+        0 0 15px rgba(217,119,6,.45),
+        0 0 35px rgba(217,119,6,.25);
+
+    transform: translateY(-3px);
+}
+        .showcase-image,
+.showcase-video{
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+.showcase-image:hover,
+.showcase-video:hover{
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 15px rgba(217,119,6,.35),
+        0 0 35px rgba(217,119,6,.15);
+
+    transform: translateY(-5px);
+}
+.showcase-image:hover img,
+.showcase-video:hover video{
+    transform: scale(1.03);
+
+    filter:
+        brightness(1.08)
+        contrast(1.05);
+}
+.showcase-image img,
+.showcase-video video {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+
+    transition:
+        transform .4s ease,
+        filter .4s ease;
+}
+.showcase-image:active,
+.showcase-video:active{
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 20px rgba(217,119,6,.45),
+        0 0 40px rgba(217,119,6,.25);
+
+    transform: scale(.98);
+}
+
+        footer {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+
+    background: rgba(24, 24, 27, 0.88);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    padding: 12px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+
+    z-index: 1000;
+}
+#soundBtn{
+    margin-top:12px;
+
+    padding:12px 20px;
+
+    background:transparent;
+    color:var(--color-accent);
+
+    border:1px solid var(--color-accent);
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:.85rem;
+    font-weight:600;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease,
+        color .25s ease;
+}
+
+#soundBtn:hover{
+    background:var(--color-accent);
+    color:var(--color-bg);
+
+    box-shadow:
+        0 0 15px rgba(217,119,6,.45),
+        0 0 35px rgba(217,119,6,.25);
+
+    transform:translateY(-3px);
+}
+#soundBtn:active{
+    transform:scale(.97);
+
+    box-shadow:
+        0 0 20px rgba(217,119,6,.55),
+        0 0 40px rgba(217,119,6,.35);
+}
+
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 160px 15px 90px;
+    }
+
+    header {
+        width: calc(100% - 20px);
+        padding: 12px 15px;
+    }
+
+    .brand {
+        gap: 15px;
+    }
+
+    .brand img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .brand-title h1 {
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+    }
+
+    .sub-brand {
+        font-size: 0.7rem !important;
+        letter-spacing: 0.2em !important;
+    }
+
+    .title-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    nav {
+        margin-left: 0;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero-showcase {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .showcase-image img,
+    .showcase-video video,
+    .hero-image img {
+        height: 250px;
+    }
+
+    .about-container {
+        padding: 25px 20px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    p {
+        font-size: 0.95rem;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+        padding: 10px;
+        font-size: 0.65rem;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+    <div class="brand">
+        <img src="logo.jpg" alt="UNFILTERED Photography Logo">
+
+        <div class="brand-title">
+            <h1>UNFILTERED</h1>
+
+            <div class="title-nav">
+                <span class="sub-brand">Photography</span>
+
+                <nav>
+                    <a href="index.html" class="active">Home</a>
+                    <a href="featured.html">Featured</a>
+                    <a href="example.html">Examples</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div class="hero-showcase">
+
+    <div class="showcase-image">
+        <img src="underlogoCam.jpg" alt="UNFILTERED Photography Featured Image">
+    </div>
+
+    <div class="showcase-video">
+        <video id="heroVideo" autoplay muted loop playsinline controls>
+    <source src="underlodgovideo.mp4" type="video/mp4">
+</video>
+
+<button id="soundBtn" onclick="unmuteVideo()">
+    🔊 Enable Sound
+</button>
+
+<script>
+function unmuteVideo() {
+    const video = document.getElementById('heroVideo');
+    const btn = document.getElementById('soundBtn');
+
+    video.muted = false;
+    video.volume = 1.0;
+
+    video.play();
+
+    btn.innerHTML = '✅ Sound Enabled';
+}
+</script>
+
+    </div>
+
+</div>
+
+    <section class="about-container">
+        <span class="eyebrow">Studio Location & Booking Information</span>
+
+        <h2>About UNFILTERED Photography</h2>
+
+        <p>
+            Welcome to UNFILTERED Photography-your creative space dedicated to authentic storytelling,
+            clean compositions, and natural lighting. Our main studio is located in the Municipality of
+            Bagulin, La Union.
+        </p>
+
+        <p>
+            We are officially open and available for bookings, portrait sessions, and event coverages
+            exclusively <strong>around Luzon</strong>. Whether you need an on-location shoot or studio
+            coverage in the city, we bring our minimalist perspective straight to your destination.
+        </p>
+
+        <a href="contact.html" class="btn-link">
+            Inquire & Book a Session
+        </a>
+    </section>
+
+    <footer>
+        <span>&copy; 2026 UNFILTERED Photography</span>
+<span>Minimalist Visual Archive • Luzon, Philippines</span>
+    </footer>
+    <script>
+
+function unmuteVideo() {
+
+    const video = document.getElementById('heroVideo');
+    const btn = document.getElementById('soundBtn');
+
+    video.muted = false;
+    video.volume = 1.0;
+
+    video.play();
+
+    btn.innerHTML = '✅ Sound Enabled';
+
+    btn.style.background = '#D97706';
+    btn.style.color = '#0E0E10';
+
+    btn.style.boxShadow =
+        '0 0 15px rgba(217,119,6,.55), 0 0 40px rgba(217,119,6,.35)';
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | UNFILTERED</title>
+    <style>
+        :root {
+            --color-bg: #0E0E10;
+            --color-surface: #18181B;
+            --color-surface-hover: #222226;
+            --color-border: #27272A;
+            --color-text-primary: #F4F4F5;
+            --color-text-secondary: #A1A1AA;
+            --color-text-muted: #71717A;
+            --color-accent: #D97706;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 190px 24px 100px;
+        }
+
+        header {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            background: rgba(24, 24, 27, 0.88);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            box-shadow:
+                0 12px 40px rgba(0,0,0,0.35),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            z-index: 1000;
+            padding: 18px 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .brand img {
+            width: 150px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .brand-title h1 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            letter-spacing: 0.14em;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .brand-title .sub-brand {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.45em;
+            color: var(--color-accent);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .title-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            margin-left: auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            background: transparent;
+            border: none;
+            padding: 0;
+            transition: all .25s ease;
+            position: relative;
+        }
+
+        nav a::before {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-accent);
+            transition: width .25s ease;
+        }
+
+        nav a:hover::before,
+        nav a.active::before {
+            width: 100%;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--color-text-primary);
+            background-color: var(--color-surface-hover);
+            border-color: var(--color-accent);
+        }
+
+        h2 { font-family: var(--font-heading); font-size: 2rem; font-weight: 400; margin-bottom: 12px; }
+        .subtitle { color: var(--color-text-secondary); margin-bottom: 40px; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+        }
+
+        form {
+            background: rgba(24,24,27,.70);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.05);
+            border-radius: 18px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            transition:
+                border-color .3s ease,
+                box-shadow .3s ease,
+                transform .3s ease;
+        }
+
+        label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-text-secondary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-primary);
+            padding: 12px 14px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow:
+                0 0 12px rgba(217,119,6,.35),
+                0 0 25px rgba(217,119,6,.15);
+            transform: translateY(-2px);
+            transition:
+                border-color .25s ease,
+                box-shadow .25s ease,
+                transform .25s ease;
+        }
+
+        form:focus-within {
+            border-color: var(--color-accent);
+            box-shadow:
+                0 0 20px rgba(217,119,6,.20),
+                0 0 50px rgba(217,119,6,.10);
+        }
+
+        button {
+            background-color: transparent;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            padding: 14px;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.25s ease;
+        }
+
+        button:hover {
+            background-color: var(--color-accent);
+            color: var(--color-bg);
+            box-shadow:
+                0 0 15px rgba(217,119,6,.45),
+                0 0 35px rgba(217,119,6,.25);
+            transform: translateY(-3px);
+        }
+
+        .studio-details {
+            background: rgba(24,24,27,.70);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.05);
+            border-radius: 18px;
+            padding: 32px;
+        }
+
+        .detail-block {
+            margin-bottom: 28px;
+            border-left: 1px solid var(--color-border);
+            padding-left: 20px;
+        }
+
+        .detail-block h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--color-text-muted);
+            margin-bottom: 6px;
+        }
+
+        .detail-block p {
+            color: var(--color-text-primary);
+            font-size: 1rem;
+        }
+
+        #price-display {
+            color: #D97706;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            background: rgba(24, 24, 27, 0.88);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            box-shadow:
+                0 12px 40px rgba(0,0,0,0.25),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            z-index: 1000;
+        }
+
+        .service-item {
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: var(--color-accent);
+            color: #0E0E10;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            box-shadow:
+                0 0 12px rgba(217,119,6,.45),
+                0 0 25px rgba(217,119,6,.25);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 160px 15px 90px;
+            }
+
+            header {
+                width: calc(100% - 20px);
+                padding: 12px 15px;
+            }
+
+            .brand {
+                gap: 15px;
+            }
+
+            .brand img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .brand-title h1 {
+                font-size: 1.4rem;
+                letter-spacing: 0.08em;
+            }
+
+            .sub-brand {
+                font-size: 0.7rem !important;
+                letter-spacing: 0.2em !important;
+            }
+
+            .title-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            nav {
+                margin-left: 0;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 0.62rem;
+                letter-spacing: 0.08em;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .showcase {
+                padding: 20px;
+            }
+
+            .photo-frame {
+                height: 220px;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+                gap: 5px;
+                font-size: 0.65rem;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="logo.jpg" alt="UNFILTERED Photography Logo">
+
+            <div class="brand-title">
+                <h1>UNFILTERED</h1>
+
+                <div class="title-nav">
+                    <span class="sub-brand">Photography</span>
+
+                    <nav>
+                        <a href="index.html">Home</a>
+                        <a href="featured.html">Featured</a>
+                        <a href="example.html">Examples</a>
+                        <a href="services.html">Services</a>
+                        <a href="contact.html" class="active">Contact</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <h2>Contact & Booking</h2>
+    <p class="subtitle">Inquire about portrait bookings, event availability, or custom layout commissions.</p>
+
+    <div class="contact-grid">
+        <form action="https://formsubmit.co/20253211@s.ubaguio.edu" method="POST">
+            <input type="hidden" name="_subject" value="New Booking Inquiry - UNFILTERED Photography">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="thankyou.html">
+
+            <div>
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+
+            <div>
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div>
+                <label for="service">Service Type</label>
+                <select id="service" name="service" required>
+                    <option value="" selected disabled>Choose a Service</option>
+                    <option value="Wedding">Intimate Wedding</option>
+                    <option value="Baptism">Baptism & Dedication</option>
+                    <option value="Birthday">Milestone Birthdays</option>
+                    <option value="Graduation">Graduation Portraits</option>
+                    <option value="General">Creative Portraits</option>
+                </select>
+
+                <p id="price-display" style="margin-top:10px;color:#D97706;font-weight:bold;">
+                    Select a service to view details.
+                </p>
+
+                <div id="popular-badge" style="display:none;margin-top:8px;color:#D97706;font-weight:bold;letter-spacing:.08em;">
+                    🔥 MOST BOOKED PACKAGE
+                </div>
+
+                <div id="service-details"
+                     style="margin-top:12px;padding:12px;border:1px solid #27272A;border-radius:10px;color:#A1A1AA;font-size:0.9rem;display:none;">
+                </div>
+            </div>
+
+            <div>
+                <label for="location">Event Location</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Baguio City, La Union, Pangasinan" required>
+            </div>
+
+            <div>
+                <label for="event-date">Preferred Date</label>
+                <input type="date" id="event-date" name="event-date" required>
+            </div>
+
+            <div>
+                <label for="hours">Coverage Hours</label>
+                <select id="hours" name="hours">
+                    <option>1 - 3 Hours</option>
+                    <option>4 - 6 Hours</option>
+                    <option>7 - 10 Hours</option>
+                    <option>Full Day Coverage</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="guests">Estimated Guests</label>
+                <input type="number" id="guests" name="guests" min="1" placeholder="Number of guests">
+            </div>
+
+            <div>
+                <label for="message">Project Details</label>
+                <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Preferred dates, location, or concept..."></textarea>
+            </div>
+
+            <button type="submit">Send Inquiry</button>
+        </form>
+
+        <div class="studio-details">
+            <div class="detail-block">
+                <h3>Direct Email</h3>
+                <p>20253211@s.ubaguio.edu</p>
+            </div>
+            <div class="detail-block">
+                <h3>Studio Hours</h3>
+                <p>Tuesday &ndash; Saturday, 8:00 AM &ndash; 6:00 PM</p>
+            </div>
+            <div class="detail-block">
+                <h3>Social Archive</h3>
+                <p>@unfiltered.raw</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span>&copy; 2026 UNFILTERED Photography</span>
+        <span>Minimalist Visual Archive • Luzon, Philippines</span>
+    </footer>
+
+    <script>
+        const form = document.querySelector("form");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const serviceInput = document.getElementById("service");
+        const messageInput = document.getElementById("message");
+
+        const priceDisplay = document.getElementById("price-display");
+        const serviceDetails = document.getElementById("service-details");
+        const popularBadge = document.getElementById("popular-badge");
+
+        form.addEventListener("submit", function(event) {
+            const validName = /^[A-Za-z\s]+$/;
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!validName.test(nameInput.value.trim())) {
+                event.preventDefault();
+                alert("Invalid name. Letters only.");
+                nameInput.focus();
+                return;
+            }
+
+            if (!validEmail.test(emailInput.value.trim())) {
+                event.preventDefault();
+                alert("Invalid email address.");
+                emailInput.focus();
+                return;
+            }
+
+            if (messageInput.value.trim().length < 10) {
+                event.preventDefault();
+                alert("Message must contain at least 10 characters.");
+                messageInput.focus();
+                return;
+            }
+        });
+
+        nameInput.addEventListener("input", function() {
+            const valid = /^[A-Za-z\s]+$/.test(nameInput.value.trim());
+            if (valid) {
+                nameInput.style.borderColor = "#22c55e";
+                nameInput.style.boxShadow = "0 0 12px rgba(34,197,94,.35)";
+            } else {
+                nameInput.style.borderColor = "#ef4444";
+                nameInput.style.boxShadow = "0 0 12px rgba(239,68,68,.35)";
+            }
+        });
+
+        emailInput.addEventListener("input", function() {
+            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+            if (valid) {
+                emailInput.style.borderColor = "#22c55e";
+                emailInput.style.boxShadow = "0 0 12px rgba(34,197,94,.35)";
+            } else {
+                emailInput.style.borderColor = "#ef4444";
+                emailInput.style.boxShadow = "0 0 12px rgba(239,68,68,.35)";
+            }
+        });
+
+        messageInput.addEventListener("input", function() {
+            if (messageInput.value.trim().length >= 10) {
+                messageInput.style.borderColor = "#22c55e";
+                messageInput.style.boxShadow = "0 0 12px rgba(34,197,94,.35)";
+            } else {
+                messageInput.style.borderColor = "#ef4444";
+                messageInput.style.boxShadow = "0 0 12px rgba(239,68,68,.35)";
+            }
+        });
+
+        const counter = document.createElement("p");
+        counter.textContent = "0 / 500";
+        counter.style.color = "#A1A1AA";
+        counter.style.fontSize = "0.8rem";
+        counter.style.marginTop = "5px";
+        messageInput.parentNode.appendChild(counter);
+
+        messageInput.addEventListener("input", function() {
+            counter.textContent = messageInput.value.length + " / 500";
+        });
+
+        serviceInput.addEventListener("change", function() {
+            serviceDetails.style.display = "block";
+
+            switch (serviceInput.value) {
+                case "Wedding":
+                    popularBadge.style.display = "block";
+                    priceDisplay.textContent = "Price: ₱8,000 / Package";
+                    serviceDetails.innerHTML = `
+                        <strong>Inclusions:</strong><br>
+                        - Full Day Coverage<br>
+                        - 2 Photographers + Assistant<br>
+                        - Cloud Gallery<br>
+                        - USB Box<br>
+                        - Free Prenup Session<br><br>
+                        <strong>Turnaround:</strong> 7 - 14 Days
+                    `;
+                    break;
+
+                case "Baptism":
+                    popularBadge.style.display = "none";
+                    priceDisplay.textContent = "Price: ₱2,500 / Package";
+                    serviceDetails.innerHTML = `
+                        <strong>Inclusions:</strong><br>
+                        - Ceremony Coverage<br>
+                        - Family Photos<br>
+                        - 50+ Edited Photos<br>
+                        - Online Gallery<br><br>
+                        <strong>Turnaround:</strong> 3 - 5 Days
+                    `;
+                    break;
+
+                case "Birthday":
+                    popularBadge.style.display = "none";
+                    priceDisplay.textContent = "Price: ₱3,000 / Package";
+                    serviceDetails.innerHTML = `
+                        <strong>Inclusions:</strong><br>
+                        - Event Coverage<br>
+                        - Portrait Session<br>
+                        - Online Gallery<br><br>
+                        <strong>Turnaround:</strong> 3 - 5 Days
+                    `;
+                    break;
+
+                case "Graduation":
+                    popularBadge.style.display = "none";
+                    priceDisplay.textContent = "Price: ₱2,500 / Package";
+                    serviceDetails.innerHTML = `
+                        <strong>Inclusions:</strong><br>
+                        - Campus Shoot<br>
+                        - Family Portraits<br>
+                        - Edited Photos<br><br>
+                        <strong>Turnaround:</strong> 3 - 7 Days
+                    `;
+                    break;
+
+                case "General":
+                    popularBadge.style.display = "none";
+                    priceDisplay.textContent = "Price: ₱2,500 / Session";
+                    serviceDetails.innerHTML = `
+                        <strong>Inclusions:</strong><br>
+                        - 2-Hour Shoot<br>
+                        - 20 Retouched Photos<br>
+                        - Custom Color Grading<br><br>
+                        <strong>Turnaround:</strong> 2 - 5 Days
+                    `;
+                    break;
+
+                default:
+                    serviceDetails.style.display = "none";
+                    priceDisplay.textContent = "Select a service to view details.";
+            }
+        });
+    </script>
+</body>
+</html>
